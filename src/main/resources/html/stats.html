@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаб. 4</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+<table id="layout-table">
+    <tr>
+        <td>
+            <div class="box" id="stats-box">
+                <h3>Общая статистика</h3>
+                <p>Точек всего: <span id="stats-total" th:text="${total}">0</span></p>
+                <p>Попаданий: <span id="stats-hits" th:text="${hits}">0</span></p>
+                <p>Промахов: <span id="stats-misses" th:text="${misses}">0</span></p>
+                <p>Дата последней очистки: <span id="stats-last-clear" th:text="${lastClear}">—</span></p>
+                <button class="stats-btn clear" id="open-modal-button" type="button">Очистить состояние</button>
+                    <a class="stats-btn back" id="back-link" th:href="@{/}">К проверке точек</a>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <button id="close-button">&times;</button>
+        <h3>Очистить результаты?</h3>
+        <p>Все сохранённые точки будут удалены.</p>
+        <button id="cancel-button" type="button">Отмена</button>
+        <form th:action="@{/clear}" method="post">
+            <button type="submit">Очистить</button>
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/js/stats.js}"></script>
+</body>
+</html>

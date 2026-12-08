@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаб. 4</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+<table id="layout-table">
+    <tr>
+        <td colspan="2">
+            <header id="page-header">
+                <div>Ярков Сергей</div>
+                <div>P3208</div>
+                <div class="variant-row">
+                    <div>Вариант 544125</div>
+                    <label class="error-label" id="bad_error"></label>
+                </div>
+            </header>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <form class="box" id="check-form" method="post" th:action="@{/}" novalidate>
+                <div class="input-group">
+                    <label for="x-radio">Выберите параметр X:<br></label>
+                    <fieldset id="x-radio" style="border: transparent">
+                        <label><input type="radio" name="x" value="-2">-2</label>
+                        <label><input type="radio" name="x" value="-1.5">-1.5</label>
+                        <label><input type="radio" name="x" value="-1">-1</label>
+                        <label><input type="radio" name="x" value="-0.5">-0.5</label>
+                        <label><input type="radio" name="x" value="0">0</label>
+                        <label><input type="radio" name="x" value="0.5">0.5</label>
+                        <label><input type="radio" name="x" value="1">1</label>
+                        <label><input type="radio" name="x" value="1.5">1.5</label>
+                        <label><input type="radio" name="x" value="2">2</label>
+                    </fieldset>
+                    <div class="error-label" id="x-error">
+                        <p th:text="${xError != 'Верное значение.' ? xError : ''}"></p>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="y-input">Выберите параметр Y:<br></label>
+                    <input id="y-input" name="y" type="text" placeholder="-5 ... 5" size="30">
+                    <div class="error-label" id="y-error">
+                        <p th:text="${yError != 'Верное значение.' ? yError : ''}"></p>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="r-checkbox">Выберите параметр R:<br></label>
+                    <fieldset id="r-checkbox" style="border: transparent;">
+                        <label><input type="checkbox" name="r" value="1">1</label>
+                        <label><input type="checkbox" name="r" value="2">2</label>
+                        <label><input type="checkbox" name="r" value="3">3</label>
+                        <label><input type="checkbox" name="r" value="4">4</label>
+                        <label><input type="checkbox" name="r" value="5">5</label>
+                    </fieldset>
+                    <div class="error-label" id="r-error">
+                        <p th:text="${rError != 'Верное значение.' ? rError : ''}"></p>
+                    </div>
+                </div>
+
+                <div class="send-group">
+                    <button type="submit">Проверка</button>
+                </div>
+
+                <div class="clear-group">
+                    <button name="clearForm" type="button">Очистка формы</button>
+                </div>
+
+                <div class="statsbutton-group">
+                    <a class="button" id="stats-link" th:href="@{/stats}">Статистика</a>
+                </div>
+            </form>
+        </td>
+        <td>
+            <canvas id="graph" width="600" height="600"></canvas>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <div class="table-box">
+                <table cellpadding="10" id="checks">
+                    <thead>
+                    <tr class="table-head">
+                        <th>X</th>
+                        <th>Y</th>
+                        <th>R</th>
+                        <th>Результат</th>
+                        <th>Дата и время проверки</th>
+                        <th>Время выполнения</th>
+                    </tr>
+                    </thead>
+                    <tbody id="checks-body">
+                    <tr th:each="p : ${points}">
+                        <td th:text="${p.x}"></td>
+                        <td th:text="${p.y}"></td>
+                        <td th:text="${p.r}"></td>
+                        <td th:class="${p.result} ? 'success-text' : 'fail-text'"
+                            th:text="${p.result} ? 'Попадание' : 'Промах'"></td>
+                        <td th:text="${p.formattedTimestamp}"></td>
+                        <td th:text="${p.execTime}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<script th:src="@{/js/draw.js}"></script>
+<script th:src="@{/js/script.js}"></script>
+<script th:inline="javascript">
+    /*[# th:if="${pointsToCheck != null and !pointsToCheck.isEmpty()}"]*/
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.lineWidth = 1;
+    context.fillStyle = "#378CFA";
+    drawFigure(context, /*[[${pointsToCheck.![r]}]]*/ [1]);
+    context.strokeStyle = "black";
+    drawCoords(canvas, context);
+    /*[# th:each="p : ${pointsToCheck}"]*/
+    placePoint(context, /*[[${p.x}]]*/ 0, /*[[${p.y}]]*/ 0);
+    /*[/]*/
+    /*[/]*/
+</script>
+</body>
+</html>
